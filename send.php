@@ -115,7 +115,7 @@ $context = stream_context_create([
     ],
 ]);
 
-$telegramUrl = 'https://api.telegram.org/bot' . $token . '/sendMessage';
+$telegramUrl = 'https://cleanstory-tg.ogmarkov300.workers.dev/bot' . $token . '/sendMessage';
 
 if (function_exists('curl_init')) {
     $curl = curl_init($telegramUrl);
@@ -126,6 +126,7 @@ if (function_exists('curl_init')) {
         CURLOPT_POSTFIELDS => $payload,
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_TIMEOUT => 12,
+        CURLOPT_IPRESOLVE => CURL_IPRESOLVE_V4,
     ]);
 
     $telegramResponse = curl_exec($curl);
